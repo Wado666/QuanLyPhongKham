@@ -16,7 +16,7 @@ Giảng viên phụ trách: **ThS. Dương Thành Phết**
 ## Công nghệ
 
 - C# WinForms, .NET Framework 4.8 (giao diện Ribbon DotNetBar)
-- Microsoft SQL Server (bản Express cũng chạy được)
+- Microsoft SQL Server
 
 ## Cấu trúc thư mục
 
