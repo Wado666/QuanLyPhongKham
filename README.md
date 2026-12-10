@@ -4,10 +4,14 @@
 
 ## Thành viên nhóm
 
-| STT | Họ tên | MSSV | Phụ trách |
-|-----|--------|------|-----------|
-| 1   | (điền) | (điền) | (điền) |
-| 2   | (điền) | (điền) | (điền) |
+| STT | Họ tên | MSSV |
+|-----|--------|------|
+| 1   | Nguyễn Minh Tùng | 24820100059 |
+| 2   | Tạ Huy Vũ | 24820100062 |
+| 3   | Đinh Phạm Quang Trí | 24820100056 |
+| 4   | Huỳnh Lâm Đoàn | 24820101336 |
+
+Giảng viên phụ trách: **ThS. Dương Thành Phết**
 
 ## Công nghệ
 
