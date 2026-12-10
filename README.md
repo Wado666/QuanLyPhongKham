@@ -1,6 +1,6 @@
 # Hệ thống quản lý phòng khám và nhà thuốc
 
-Đồ án môn **Phân tích thiết kế hướng đối tượng** - Khoa CNTT, HUTECH.
+Đồ án môn **Lập trình trên môi trường Windows**.
 
 ## Thành viên nhóm
 
@@ -13,13 +13,11 @@
 
 - C# WinForms, .NET Framework 4.8 (giao diện Ribbon DotNetBar)
 - Microsoft SQL Server (bản Express cũng chạy được)
-- Astah Professional (vẽ ERD, use case, class)
 
 ## Cấu trúc thư mục
 
 ```
-Docs/        Lab01, Lab02, kịch bản use case (Word), ERD (.asta)
-Database/    QuanLyPhongKham.sql (tạo CSDL, bảng, dữ liệu mẫu, view tồn kho)
+Database/         QuanLyPhongKham.sql (tạo CSDL, bảng, dữ liệu mẫu, view tồn kho)
 QuanLyNhaThuoc/   Source code C# (GUI, BLL, DAL)
 ```
 
@@ -52,7 +50,3 @@ Mật khẩu của cả 4 tài khoản là `123456`.
 - **Báo cáo**: doanh thu, thuốc bán chạy, tồn kho hiện tại.
 
 Các nút còn lại trên Ribbon hiện là giao diện demo.
-
-## Tài liệu
-
-Các bài thực hành và kịch bản use case nằm trong thư mục `Docs/`.
