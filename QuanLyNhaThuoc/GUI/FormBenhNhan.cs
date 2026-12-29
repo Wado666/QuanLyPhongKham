@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Windows.Forms;
 using QuanLyNhaThuoc.BLL;
@@ -14,6 +14,7 @@ namespace QuanLyNhaThuoc.GUI
         public FormBenhNhan()
         {
             InitializeComponent();
+            UiTheme.ApDung(this);
             dtpNgaySinh.MaxDate = DateTime.Today;
             TaiDanhSach("", null);
             NhapMoi();

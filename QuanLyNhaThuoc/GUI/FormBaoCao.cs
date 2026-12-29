@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.IO;
 using System.Text;
@@ -12,6 +12,7 @@ namespace QuanLyNhaThuoc.GUI
         public FormBaoCao()
         {
             InitializeComponent();   // giao diện nằm trong FormBaoCao.Designer.cs
+            UiTheme.ApDung(this);
 
             cboBaoCao.Items.AddRange(KhoBaoCao.DanhSachBaoCao);
             cboBaoCao.SelectedIndex = 0;

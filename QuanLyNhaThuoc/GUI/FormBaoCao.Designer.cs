@@ -1,4 +1,4 @@
-﻿namespace QuanLyNhaThuoc.GUI
+namespace QuanLyNhaThuoc.GUI
 {
     partial class FormBaoCao
     {
@@ -89,7 +89,7 @@
             this.lblGhiChu.Name = "lblGhiChu";
             this.lblGhiChu.Size = new System.Drawing.Size(760, 26);
             this.lblGhiChu.TabIndex = 1;
-            this.lblGhiChu.Text = "  Dữ liệu mẫu - sẽ nối SQL Server khi ghép các module.";
+            this.lblGhiChu.Text = "  Dữ liệu lấy trực tiếp từ SQL Server (QuanLyPhongKham).";
             // 
             // FormBaoCao
             // 

@@ -1,4 +1,4 @@
-﻿/* ================================================================
+/* ================================================================
    CSDL: QuanLyPhongKham  (Hệ thống quản lý phòng khám và nhà thuốc)
    ================================================================ */
 
@@ -17,6 +17,7 @@ GO
    2. XÓA BẢNG CŨ 
    ================================================================ */
 DROP VIEW  IF EXISTS vw_TonKho;
+DROP TABLE IF EXISTS XuatLo;
 DROP TABLE IF EXISTS ChiTietHoaDon;
 DROP TABLE IF EXISTS HoaDon;
 DROP TABLE IF EXISTS ChiTietDonThuoc;

@@ -1,21 +1,22 @@
-﻿using System;
+using System;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.IO;
+using System.Text.RegularExpressions;
 
 namespace QuanLyNhaThuoc.DAL
 {
-    // Lớp truy cập CSDL SQL Server (database QuanLyPhongKham).
-    // Chuỗi kết nối nằm trong App.config (tên "QuanLyPhongKham"); sửa Data Source cho đúng máy của bạn.
-    // Tham số truyền theo cặp: "@ten", giaTri, "@ten2", giaTri2, ... (null được đổi thành DBNull).
     public static class Db
     {
         const string MacDinh = @"Data Source=.\SQLEXPRESS;Initial Catalog=QuanLyPhongKham;Integrated Security=True";
+        static string _chuoiHoatDong;
 
         static string ChuoiKetNoi
         {
             get
             {
+                if (!string.IsNullOrEmpty(_chuoiHoatDong)) return _chuoiHoatDong;
                 var cs = ConfigurationManager.ConnectionStrings["QuanLyPhongKham"];
                 return cs != null ? cs.ConnectionString : MacDinh;
             }
@@ -36,7 +37,6 @@ namespace QuanLyNhaThuoc.DAL
             return cmd;
         }
 
-        // ---- Dùng kết nối riêng (mở và đóng trong hàm) ----
         public static DataTable Bang(string sql, params object[] kv)
         {
             using (var c = Mo()) return Bang(c, null, sql, kv);
@@ -52,7 +52,6 @@ namespace QuanLyNhaThuoc.DAL
             using (var c = Mo()) return Thuc(c, null, sql, kv);
         }
 
-        // ---- Dùng chung kết nối / giao dịch có sẵn ----
         public static DataTable Bang(SqlConnection c, SqlTransaction t, string sql, params object[] kv)
         {
             var dt = new DataTable();
@@ -76,25 +75,119 @@ namespace QuanLyNhaThuoc.DAL
             using (var cmd = Tao(c, t, sql, kv)) return cmd.ExecuteNonQuery();
         }
 
-        // Thử kết nối khi khởi động. Trả về thông báo lỗi dễ hiểu, hoặc null nếu kết nối được.
-        public static string KiemTra()
+        static string TimFileSql(string tenFile)
         {
-            try
+            string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+            string[] candidates =
             {
-                using (var c = Mo())
+                Path.Combine(baseDir, "Database", tenFile),
+                Path.GetFullPath(Path.Combine(baseDir, @"..\..\..\Database", tenFile)),
+                Path.GetFullPath(Path.Combine(baseDir, @"..\..\Database", tenFile))
+            };
+            foreach (string p in candidates)
+                if (File.Exists(p)) return p;
+            return null;
+        }
+
+        static void ChayScriptSql(string connStrMaster, string duongDan)
+        {
+            string noiDung = File.ReadAllText(duongDan);
+            string[] batches = Regex.Split(noiDung, @"^\s*GO\s*$", RegexOptions.Multiline | RegexOptions.IgnoreCase);
+            using (var c = new SqlConnection(connStrMaster))
+            {
+                c.Open();
+                foreach (string b in batches)
                 {
-                    Vo(c, null, "SELECT COUNT(*) FROM NguoiDung");
-                    return null;
+                    string lenh = b.Trim();
+                    if (lenh.Length == 0) continue;
+                    using (var cmd = new SqlCommand(lenh, c) { CommandTimeout = 60 })
+                        cmd.ExecuteNonQuery();
                 }
             }
-            catch (Exception ex)
+        }
+
+        static bool ThuKhoiTaoNeuThieu(string dataSource)
+        {
+            var bMaster = new SqlConnectionStringBuilder
             {
-                return "Không kết nối được CSDL QuanLyPhongKham.\n\n" + ex.Message +
-                       "\n\nKiểm tra lại:\n" +
-                       "1. Đã chạy file QuanLyPhongKham.sql trong SSMS chưa.\n" +
-                       "2. Dịch vụ SQL Server đang chạy.\n" +
-                       "3. Data Source trong App.config (hoặc QuanLyNhaThuoc.exe.config) đúng tên máy chủ SQL của bạn.";
+                DataSource = dataSource,
+                InitialCatalog = "master",
+                IntegratedSecurity = true,
+                ConnectTimeout = 3
+            };
+
+            try
+            {
+                bool daCoDb;
+                using (var c = new SqlConnection(bMaster.ConnectionString))
+                {
+                    c.Open();
+                    object o = Vo(c, null, "SELECT CASE WHEN DB_ID(N'QuanLyPhongKham') IS NOT NULL THEN 1 ELSE 0 END");
+                    daCoDb = o != null && Convert.ToInt32(o) == 1;
+                }
+
+                if (!daCoDb)
+                {
+                    string fInit = TimFileSql("QuanLyPhongKham.sql");
+                    if (fInit == null) return false;
+                    ChayScriptSql(bMaster.ConnectionString, fInit);
+                }
+
+                var bApp = new SqlConnectionStringBuilder
+                {
+                    DataSource = dataSource,
+                    InitialCatalog = "QuanLyPhongKham",
+                    IntegratedSecurity = true,
+                    ConnectTimeout = 3
+                };
+
+                bool thieuNangCap;
+                using (var c = new SqlConnection(bApp.ConnectionString))
+                {
+                    c.Open();
+                    object o = Vo(c, null, "SELECT CASE WHEN COL_LENGTH('HoaDon', 'TrangThai') IS NULL OR COL_LENGTH('NguoiDung', 'MatKhauHash') < 200 OR OBJECT_ID('dbo.XuatLo', 'U') IS NULL OR OBJECT_ID('dbo.NhatKyHoatDong', 'U') IS NULL THEN 1 ELSE 0 END");
+                    thieuNangCap = o != null && Convert.ToInt32(o) == 1;
+                }
+
+                if (thieuNangCap)
+                {
+                    string fUp = TimFileSql("NangCap.sql");
+                    if (fUp != null) ChayScriptSql(bMaster.ConnectionString, fUp);
+                }
+
+                _chuoiHoatDong = bApp.ConnectionString;
+                return true;
             }
+            catch
+            {
+                return false;
+            }
+        }
+
+        public static string KiemTra()
+        {
+            var cs = ConfigurationManager.ConnectionStrings["QuanLyPhongKham"];
+            string cauHinh = cs != null ? cs.ConnectionString : MacDinh;
+            string dsCauHinh;
+            try
+            {
+                dsCauHinh = new SqlConnectionStringBuilder(cauHinh).DataSource;
+            }
+            catch
+            {
+                dsCauHinh = @".\SQLEXPRESS";
+            }
+
+            string[] thuThu = { dsCauHinh, @".\SQLEXPRESS", @"(localdb)\MSSQLLocalDB", "localhost", "." };
+            foreach (string ds in thuThu)
+            {
+                if (string.IsNullOrWhiteSpace(ds)) continue;
+                if (ThuKhoiTaoNeuThieu(ds)) return null;
+            }
+
+            return "Không tìm thấy SQL Server khả dụng để chạy QuanLyPhongKham.\n\n" +
+                   "Đã tự động thử: " + string.Join(", ", thuThu) + ".\n" +
+                   "Vui lòng cài SQL Server Express hoặc LocalDB, hoặc sửa Data Source trong QuanLyNhaThuoc.exe.config.";
         }
     }
 }

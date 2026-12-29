@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hướng dẫn sử dụng - Quản lý Phòng khám & Nhà thuốc</title>
+  <style>
+    body { font-family: "Segoe UI", Arial, sans-serif; margin: 0; background: #f4f7fb; color: #1e293b; line-height: 1.6; }
+    header { background: #0f4c81; color: #fff; padding: 28px 40px; }
+    header h1 { margin: 0 0 6px; font-size: 26px; }
+    header p { margin: 0; color: #cbe0f5; }
+    main { max-width: 960px; margin: 24px auto; background: #fff; padding: 28px 36px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+    h2 { color: #0f4c81; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; margin-top: 28px; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px 12px; text-align: left; }
+    th { background: #0f4c81; color: #fff; }
+    tr:nth-child(even) { background: #f8fafc; }
+    code { background: #eef2ff; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; }
+    .note { background: #ecfdf5; border-left: 4px solid #16a34a; padding: 12px 16px; margin: 14px 0; }
+    footer { text-align: center; color: #64748b; padding: 20px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>HƯỚNG DẪN SỬ DỤNG</h1>
+    <p>Hệ thống Quản lý Phòng khám &amp; Nhà thuốc — Phiên bản 1.0 (C# WinForms .NET 4.8 • SQL Server)</p>
+  </header>
+  <main>
+    <h2>1. Cài đặt &amp; Khởi động</h2>
+    <ol>
+      <li>Đảm bảo máy đã cài <b>.NET Framework 4.8</b> và <b>SQL Server</b> đang chạy.</li>
+      <li>Mở SSMS, chạy <code>Database/QuanLyPhongKham.sql</code> (bấm <b>F5</b>) để tạo CSDL và dữ liệu mẫu.</li>
+      <li>Chạy tiếp <code>Database/NangCap.sql</code> (bấm <b>F5</b>) để bổ sung cột <code>HoaDon.TrangThai</code>, <code>NguoiDung.TrangThai</code>, bảng <code>XuatLo</code> và <code>NhatKyHoatDong</code>.</li>
+      <li>Sửa <code>Data Source</code> trong file <code>QuanLyNhaThuoc.exe.config</code> cho đúng tên SQL Server của máy rồi mở <code>QuanLyNhaThuoc.exe</code>.</li>
+    </ol>
+
+    <h2>2. Tài khoản demo (mật khẩu chung: <code>123456</code>)</h2>
+    <table>
+      <tr><th>Tài khoản</th><th>Vai trò</th><th>Quyền truy cập chính</th></tr>
+      <tr><td><code>admin</code></td><td>Quản trị viên</td><td>Hệ thống, Nhật ký hoạt động (Audit Log), cả 4 Report &amp; Báo cáo tổng hợp</td></tr>
+      <tr><td><code>letan</code></td><td>Lễ tân</td><td>Bệnh nhân, Lập phiếu khám, Danh sách chờ, Thu phí khám, Report Lượt khám</td></tr>
+      <tr><td><code>bacsi</code></td><td>Bác sĩ</td><td>Bệnh nhân, Phiếu khám, Danh sách chờ, Kê đơn, In đơn thuốc, Report Lượt khám</td></tr>
+      <tr><td><code>duocsi</code></td><td>Dược sĩ</td><td>Danh mục thuốc, Nhà cung cấp, Nhập kho, Cấp thuốc theo đơn, Bán lẻ, Hóa đơn, Report Thuốc bán chạy &amp; Tồn kho</td></tr>
+    </table>
+
+    <h2>3. Danh sách 12 Form nghiệp vụ &amp; 4 Report độc lập</h2>
+    <table>
+      <tr><th>Phân hệ</th><th>Các Form nghiệp vụ</th><th>Report độc lập</th></tr>
+      <tr><td>Tiếp nhận &amp; Khám (SV1)</td><td><code>FormBenhNhan</code>, <code>FormPhieuKham</code>, <code>FormDanhSachCho</code></td><td><code>ReportLuotKham</code></td></tr>
+      <tr><td>Kê đơn &amp; Thu phí (SV2)</td><td><code>FormKeDon</code>, <code>FormInDonThuoc</code>, <code>FormThuPhiKham</code></td><td><code>ReportThuocBanChay</code></td></tr>
+      <tr><td>Kho thuốc (SV3)</td><td><code>FormThuoc</code>, <code>FormNhaCungCap</code>, <code>FormNhapKho</code></td><td><code>ReportTonKho</code></td></tr>
+      <tr><td>Bán thuốc &amp; Hóa đơn (SV4)</td><td><code>FormCapThuoc</code>, <code>FormBanLe</code>, <code>FormHoaDon</code></td><td><code>ReportDoanhThu</code></td></tr>
+    </table>
+
+    <h2>4. Tính năng nổi bật</h2>
+    <ul>
+      <li><b>Trừ kho FEFO an toàn:</b> Khi cấp thuốc theo đơn hoặc bán lẻ, hệ thống ưu tiên lô có hạn dùng gần nhất và khóa dòng (<code>UPDLOCK</code>) trong cùng <code>SqlTransaction</code> để tránh xuất âm kho.</li>
+      <li><b>Hủy hóa đơn hoàn kho:</b> Dựa vào bảng <code>XuatLo</code> để hoàn lại chính xác số lượng về từng lô đã xuất, chặn hủy 2 lần.</li>
+      <li><b>Cảnh báo thời gian thực:</b> Biểu tượng khay hệ thống (<code>NotifyIcon</code>) + <code>Timer</code> tự động nhắc khi có đơn chờ cấp hoặc lô sắp hết hạn (&lt;= 30 ngày) / sắp hết hàng (&lt; 10).</li>
+      <li><b>Audit Log:</b> Ghi nhận đăng nhập, thu phí, cấp thuốc, bán lẻ, hủy hóa đơn và nhập kho tại bảng <code>NhatKyHoatDong</code>.</li>
+      <li><b>Bảo mật:</b> 100% truy vấn dùng <code>SqlParameter</code> chống SQL Injection, phân quyền 2 tầng (GUI + BLL), mật khẩu băm SHA-256.</li>
+    </ul>
+
+    <div class="note">
+      <b>Mẹo:</b> Trong mọi Report, bạn có thể bấm <b>Xem trước / In</b> để in trực tiếp hoặc chọn máy in <i>Microsoft Print to PDF</i> để lưu file PDF, và bấm <b>Xuất Excel (CSV)</b> (UTF-8 BOM) để mở tiếng Việt chuẩn trên Excel.
+    </div>
+
+    <h2>5. Khắc phục lỗi thường gặp</h2>
+    <ul>
+      <li><b>Không kết nối được SQL Server:</b> Kiểm tra dịch vụ SQL Server đang chạy và cập nhật đúng <code>Data Source</code> trong <code>QuanLyNhaThuoc.exe.config</code>.</li>
+      <li><b>Không đăng nhập được bằng <code>123456</code>:</b> Chạy lại <code>QuanLyPhongKham.sql</code> rồi <code>NangCap.sql</code> trong SSMS để đưa tài khoản về dữ liệu gốc.</li>
+      <li><b>Nút chức năng bị mờ / không thấy tab:</b> Kiểm tra lại vai trò tài khoản đang đăng nhập.</li>
+    </ul>
+  </main>
+  <footer>Nhóm 11 — Đồ án Lập trình trên môi trường Windows • Nguyễn Minh Tùng • Tạ Huy Vũ • Đinh Phạm Quang Trí • Huỳnh Lâm Đoàn</footer>
+</body>
+</html>

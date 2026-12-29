@@ -14,13 +14,17 @@ namespace QuanLyNhaThuoc.BLL
         public const string ThuPhi = "ThuPhi";     // chỉ lễ tân
         public const string Kho = "Kho";
         public const string BanThuoc = "BanThuoc";
+        public const string BaoCaoLuotKham = "BaoCaoLuotKham";
+        public const string BaoCaoThuocBanChay = "BaoCaoThuocBanChay";
+        public const string BaoCaoTonKho = "BaoCaoTonKho";
+        public const string BaoCaoDoanhThu = "BaoCaoDoanhThu";
 
         static readonly Dictionary<string, string[]> Bang = new Dictionary<string, string[]>
         {
-            { "Quản trị viên",   new[] { HeThong, QuanTri, BaoCao } },
-            { "Lễ tân",          new[] { HeThong, BenhNhan, ThuPhi } },
-            { "Bác sĩ",          new[] { HeThong, BenhNhan, KeDon } },
-            { "Dược sĩ",         new[] { HeThong, Kho, BanThuoc } },
+            { "Quản trị viên",   new[] { HeThong, QuanTri, BaoCao, BaoCaoLuotKham, BaoCaoThuocBanChay, BaoCaoTonKho, BaoCaoDoanhThu } },
+            { "Lễ tân",          new[] { HeThong, BenhNhan, ThuPhi, BaoCaoLuotKham } },
+            { "Bác sĩ",          new[] { HeThong, BenhNhan, KeDon, BaoCaoLuotKham } },
+            { "Dược sĩ",         new[] { HeThong, Kho, BanThuoc, BaoCaoThuocBanChay, BaoCaoTonKho } },
         };
 
         public static bool Co(string vaiTro, string quyen)

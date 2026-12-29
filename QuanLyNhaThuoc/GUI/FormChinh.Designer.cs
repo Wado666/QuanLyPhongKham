@@ -1,4 +1,4 @@
-﻿namespace QuanLyNhaThuoc.GUI
+namespace QuanLyNhaThuoc.GUI
 {
     partial class FormChinh
     {
@@ -57,6 +57,10 @@
             this.ribbonPanelBaoCao = new DevComponents.DotNetBar.RibbonPanel();
             this.barThongKe = new DevComponents.DotNetBar.RibbonBar();
             this.btnXemBaoCao = new DevComponents.DotNetBar.ButtonItem();
+            this.btnReportLuotKham = new DevComponents.DotNetBar.ButtonItem();
+            this.btnReportThuocBanChay = new DevComponents.DotNetBar.ButtonItem();
+            this.btnReportTonKho = new DevComponents.DotNetBar.ButtonItem();
+            this.btnReportDoanhThu = new DevComponents.DotNetBar.ButtonItem();
             this.tabHeThong = new DevComponents.DotNetBar.RibbonTabItem();
             this.tabBenhNhan = new DevComponents.DotNetBar.RibbonTabItem();
             this.tabKho = new DevComponents.DotNetBar.RibbonTabItem();
@@ -274,7 +278,7 @@
             this.btnLapPhieuKham.Name = "btnLapPhieuKham";
             this.btnLapPhieuKham.Tag = "Lập phiếu khám";
             this.btnLapPhieuKham.Text = "Lập phiếu khám";
-            this.btnLapPhieuKham.Click += new System.EventHandler(this.Demo_Click);
+            this.btnLapPhieuKham.Click += new System.EventHandler(this.btnLapPhieuKham_Click);
             // 
             // btnDanhSachCho
             // 
@@ -282,7 +286,7 @@
             this.btnDanhSachCho.Name = "btnDanhSachCho";
             this.btnDanhSachCho.Tag = "Danh sách chờ khám";
             this.btnDanhSachCho.Text = "Danh sách chờ";
-            this.btnDanhSachCho.Click += new System.EventHandler(this.Demo_Click);
+            this.btnDanhSachCho.Click += new System.EventHandler(this.btnDanhSachCho_Click);
             // 
             // btnThuPhiKham
             // 
@@ -290,7 +294,7 @@
             this.btnThuPhiKham.Name = "btnThuPhiKham";
             this.btnThuPhiKham.Tag = "Thu phí khám";
             this.btnThuPhiKham.Text = "Thu phí khám";
-            this.btnThuPhiKham.Click += new System.EventHandler(this.Demo_Click);
+            this.btnThuPhiKham.Click += new System.EventHandler(this.btnThuPhiKham_Click);
             // 
             // barKhamBenh
             // 
@@ -310,7 +314,7 @@
             this.btnKeDon.Name = "btnKeDon";
             this.btnKeDon.Tag = "Kê đơn";
             this.btnKeDon.Text = "Kê đơn";
-            this.btnKeDon.Click += new System.EventHandler(this.Demo_Click);
+            this.btnKeDon.Click += new System.EventHandler(this.btnKeDon_Click);
             // 
             // btnInDonThuoc
             // 
@@ -318,7 +322,7 @@
             this.btnInDonThuoc.Name = "btnInDonThuoc";
             this.btnInDonThuoc.Tag = "In đơn thuốc";
             this.btnInDonThuoc.Text = "In đơn thuốc";
-            this.btnInDonThuoc.Click += new System.EventHandler(this.Demo_Click);
+            this.btnInDonThuoc.Click += new System.EventHandler(this.btnInDonThuoc_Click);
             // 
             // ribbonPanelKho
             // 
@@ -349,7 +353,7 @@
             this.btnThuoc.Name = "btnThuoc";
             this.btnThuoc.Tag = "Danh mục thuốc";
             this.btnThuoc.Text = "Thuốc";
-            this.btnThuoc.Click += new System.EventHandler(this.Demo_Click);
+            this.btnThuoc.Click += new System.EventHandler(this.btnThuoc_Click);
             // 
             // btnNhaCungCap
             // 
@@ -357,7 +361,7 @@
             this.btnNhaCungCap.Name = "btnNhaCungCap";
             this.btnNhaCungCap.Tag = "Nhà cung cấp";
             this.btnNhaCungCap.Text = "Nhà cung cấp";
-            this.btnNhaCungCap.Click += new System.EventHandler(this.Demo_Click);
+            this.btnNhaCungCap.Click += new System.EventHandler(this.btnNhaCungCap_Click);
             // 
             // barKho
             // 
@@ -377,7 +381,7 @@
             this.btnNhapKho.Name = "btnNhapKho";
             this.btnNhapKho.Tag = "Phiếu nhập kho";
             this.btnNhapKho.Text = "Nhập kho";
-            this.btnNhapKho.Click += new System.EventHandler(this.Demo_Click);
+            this.btnNhapKho.Click += new System.EventHandler(this.btnNhapKho_Click);
             // 
             // btnTonKho
             // 
@@ -385,7 +389,7 @@
             this.btnTonKho.Name = "btnTonKho";
             this.btnTonKho.Tag = "Tồn kho";
             this.btnTonKho.Text = "Tồn kho";
-            this.btnTonKho.Click += new System.EventHandler(this.Demo_Click);
+            this.btnTonKho.Click += new System.EventHandler(this.btnReportTonKho_Click);
             // 
             // ribbonPanelBanThuoc
             // 
@@ -424,7 +428,7 @@
             this.btnBanLe.Name = "btnBanLe";
             this.btnBanLe.Tag = "Bán lẻ";
             this.btnBanLe.Text = "Bán lẻ";
-            this.btnBanLe.Click += new System.EventHandler(this.Demo_Click);
+            this.btnBanLe.Click += new System.EventHandler(this.btnBanLe_Click);
             // 
             // btnHoaDon
             // 
@@ -432,7 +436,7 @@
             this.btnHoaDon.Name = "btnHoaDon";
             this.btnHoaDon.Tag = "Hóa đơn";
             this.btnHoaDon.Text = "Hóa đơn";
-            this.btnHoaDon.Click += new System.EventHandler(this.Demo_Click);
+            this.btnHoaDon.Click += new System.EventHandler(this.btnHoaDon_Click);
             // 
             // ribbonPanelBaoCao
             // 
@@ -448,10 +452,14 @@
             // 
             this.barThongKe.Dock = System.Windows.Forms.DockStyle.Left;
             this.barThongKe.Items.AddRange(new DevComponents.DotNetBar.BaseItem[] {
-                this.btnXemBaoCao});
+                this.btnXemBaoCao,
+                this.btnReportLuotKham,
+                this.btnReportThuocBanChay,
+                this.btnReportTonKho,
+                this.btnReportDoanhThu});
             this.barThongKe.Location = new System.Drawing.Point(0, 0);
             this.barThongKe.Name = "barThongKe";
-            this.barThongKe.Size = new System.Drawing.Size(115, 96);
+            this.barThongKe.Size = new System.Drawing.Size(560, 96);
             this.barThongKe.TabIndex = 0;
             this.barThongKe.Text = "Thống kê";
             // 
@@ -459,8 +467,36 @@
             // 
             this.btnXemBaoCao.ImagePosition = DevComponents.DotNetBar.eImagePosition.Top;
             this.btnXemBaoCao.Name = "btnXemBaoCao";
-            this.btnXemBaoCao.Text = "Xem báo cáo";
+            this.btnXemBaoCao.Text = "Báo cáo tổng hợp";
             this.btnXemBaoCao.Click += new System.EventHandler(this.btnXemBaoCao_Click);
+            // 
+            // btnReportLuotKham
+            // 
+            this.btnReportLuotKham.ImagePosition = DevComponents.DotNetBar.eImagePosition.Top;
+            this.btnReportLuotKham.Name = "btnReportLuotKham";
+            this.btnReportLuotKham.Text = "BC Lượt khám";
+            this.btnReportLuotKham.Click += new System.EventHandler(this.btnReportLuotKham_Click);
+            // 
+            // btnReportThuocBanChay
+            // 
+            this.btnReportThuocBanChay.ImagePosition = DevComponents.DotNetBar.eImagePosition.Top;
+            this.btnReportThuocBanChay.Name = "btnReportThuocBanChay";
+            this.btnReportThuocBanChay.Text = "BC Thuốc bán chạy";
+            this.btnReportThuocBanChay.Click += new System.EventHandler(this.btnReportThuocBanChay_Click);
+            // 
+            // btnReportTonKho
+            // 
+            this.btnReportTonKho.ImagePosition = DevComponents.DotNetBar.eImagePosition.Top;
+            this.btnReportTonKho.Name = "btnReportTonKho";
+            this.btnReportTonKho.Text = "BC Tồn kho";
+            this.btnReportTonKho.Click += new System.EventHandler(this.btnReportTonKho_Click);
+            // 
+            // btnReportDoanhThu
+            // 
+            this.btnReportDoanhThu.ImagePosition = DevComponents.DotNetBar.eImagePosition.Top;
+            this.btnReportDoanhThu.Name = "btnReportDoanhThu";
+            this.btnReportDoanhThu.Text = "BC Doanh thu";
+            this.btnReportDoanhThu.Click += new System.EventHandler(this.btnReportDoanhThu_Click);
             // 
             // tabHeThong
             // 
@@ -571,6 +607,10 @@
         private DevComponents.DotNetBar.RibbonPanel ribbonPanelBaoCao;
         private DevComponents.DotNetBar.RibbonBar barThongKe;
         private DevComponents.DotNetBar.ButtonItem btnXemBaoCao;
+        private DevComponents.DotNetBar.ButtonItem btnReportLuotKham;
+        private DevComponents.DotNetBar.ButtonItem btnReportThuocBanChay;
+        private DevComponents.DotNetBar.ButtonItem btnReportTonKho;
+        private DevComponents.DotNetBar.ButtonItem btnReportDoanhThu;
         private DevComponents.DotNetBar.RibbonTabItem tabHeThong;
         private DevComponents.DotNetBar.RibbonTabItem tabBenhNhan;
         private DevComponents.DotNetBar.RibbonTabItem tabKho;
