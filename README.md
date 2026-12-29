@@ -15,15 +15,17 @@ Giảng viên phụ trách: **ThS. Dương Thành Phết**
 
 ## Ảnh giao diện
 
-*(Bạn chụp ảnh và lưu vào thư mục `docs/anh/` để tự hiển thị tại đây)*
+| Đăng nhập (nền mờ phía sau) | Giao diện chính & Dashboard |
+|:---------------------------:|:---------------------------:|
+| ![Đăng nhập](Docs/anh/dang-nhap.jpg) | ![Tổng quan](Docs/anh/tong-quan.jpg) |
 
-| Màn hình | Ảnh |
-|----------|-----|
-| Đăng nhập (nền mờ phía sau) | `docs/anh/dang-nhap.png` |
-| Giao diện chính & Dashboard | `docs/anh/tong-quan.png` |
-| Cấp thuốc theo đơn (kiểm tra FEFO) | `docs/anh/cap-thuoc.png` |
-| Bán lẻ & Giỏ hàng | `docs/anh/ban-le.png` |
-| Báo cáo doanh thu & Biểu đồ | `docs/anh/bao-cao-doanh-thu.png` |
+| Cấp thuốc theo đơn (FEFO) | Bán lẻ & Giỏ hàng |
+|:-------------------------:|:-----------------:|
+| ![Cấp thuốc](Docs/anh/cap-thuoc.jpg) | ![Bán lẻ](Docs/anh/ban-le.jpg) |
+
+| Báo cáo doanh thu & Biểu đồ |
+|:---------------------------:|
+| ![Báo cáo doanh thu](Docs/anh/bao-cao-doanh-thu.jpg) |
 
 ## App làm được gì
 
