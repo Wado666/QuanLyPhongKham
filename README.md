@@ -11,7 +11,6 @@
 | 3   | Đinh Phạm Quang Trí | 24820100056 |
 | 4   | Huỳnh Lâm Đoàn | 24820101336 |
 
-Giảng viên phụ trách: **ThS. Dương Thành Phết**
 
 ## Công nghệ
 
