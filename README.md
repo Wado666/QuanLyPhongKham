@@ -156,6 +156,7 @@ TIENDO.md         Tóm tắt tiến độ & phân công Tuần 6
 
 ## Giới hạn hiện tại
 
+- Ứng dụng chạy trên **.NET Framework 4.8** và **ADO.NET** (do phụ thuộc thư viện `DevComponents.DotNetBar2.dll` bản cũ, chưa nâng cấp trực tiếp lên **.NET 8 / EF Core**).
 - Máy người dùng vẫn cần có sẵn một phiên bản **SQL Server** (Express hoặc LocalDB) đang chạy.
 - Các nút quản trị phụ trên Ribbon (`Quản lý tài khoản`, `Phân quyền`, `Sao lưu`, `Phục hồi`, `Nhóm thuốc`, `Đơn vị tính`, `Bảng giá khám`, `Đổi mật khẩu`) hiện đang để dạng minh họa giao diện.
 - Xuất Excel hiện dùng định dạng **CSV UTF-8 có BOM** (mở tiếng Việt chuẩn trên Excel mà không cần cài thêm thư viện ngoài / không vướng license).
