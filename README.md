@@ -1,6 +1,6 @@
 # Quản lý Phòng khám & Nhà thuốc (QuanLyNhaThuoc)
 
-Đồ án môn **Lập trình trên môi trường Windows** — **Nhóm 11** (lớp 24DCSA1).
+Đồ án môn **Lập trình trên môi trường Windows** — **Nhóm 11**.
 
 QuanLyNhaThuoc là ứng dụng Windows Desktop (C# WinForms) dành cho nhân sự phòng khám tư nhân và nhà thuốc nội bộ. Từ lúc tiếp nhận bệnh nhân đến khi khám, kê đơn, thu phí, cấp thuốc theo lô, bán lẻ và xem báo cáo đều thao tác trên một ứng dụng duy nhất theo đúng vai trò.
 

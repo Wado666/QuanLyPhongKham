@@ -1,6 +1,6 @@
 # Tiến độ dự án QuanLyNhaThuoc — Nhóm 11 (Nhiệm vụ Tuần 6)
 
-## 1. Thành viên nhóm (Lớp 24DCSA1)
+## 1. Thành viên nhóm
 - **SV1:** Nguyễn Minh Tùng (`24820100059`)
 - **SV2:** Tạ Huy Vũ (`24820100062`)
 - **SV3:** Đinh Phạm Quang Trí (`24820100056`)
