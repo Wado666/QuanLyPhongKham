@@ -60,6 +60,9 @@
     <Compile Include="BLL\KhoNhatKy.cs" />
     <Compile Include="GUI\UiTheme.cs" />
     <Compile Include="GUI\RibbonIcons.cs" />
+    <Compile Include="GUI\FormNenDangNhap.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="GUI\FormDangNhap.cs">
       <SubType>Form</SubType>
     </Compile>

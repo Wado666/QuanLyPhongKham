@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Windows.Forms;
 using QuanLyNhaThuoc.BLL;
 using QuanLyNhaThuoc.DAL;
@@ -27,14 +27,20 @@ namespace QuanLyNhaThuoc
                 return;
             }
 
-            // Vòng lặp: đăng nhập -> form chính -> đăng xuất thì quay lại đăng nhập
+            // Vòng lặp: nền mờ -> đăng nhập -> form chính -> đăng xuất thì quay lại đăng nhập
             while (true)
             {
                 NguoiDung nd;
-                using (var fdn = new FormDangNhap())
+                using (var nen = new FormNenDangNhap())
                 {
-                    if (fdn.ShowDialog() != DialogResult.OK) return;
-                    nd = fdn.NguoiDungDangNhap;
+                    nen.Show();
+                    using (var fdn = new FormDangNhap())
+                    {
+                        fdn.StartPosition = FormStartPosition.CenterScreen;
+                        fdn.TopMost = true;
+                        if (fdn.ShowDialog(nen) != DialogResult.OK) return;
+                        nd = fdn.NguoiDungDangNhap;
+                    }
                 }
                 using (var fc = new FormChinh(nd))
                 {
