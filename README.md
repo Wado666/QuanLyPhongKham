@@ -11,8 +11,6 @@ QuanLyNhaThuoc là ứng dụng Windows Desktop (C# WinForms) dành cho nhân s�
 | 3 | Đinh Phạm Quang Trí | 24820100056 | Kho thuốc (`FormThuoc`, `FormNhaCungCap`, `FormNhapKho`, `ReportTonKho`) |
 | 4 | Huỳnh Lâm Đoàn | 24820101336 | Bán thuốc & Hóa đơn (`FormCapThuoc`, `FormBanLe`, `FormHoaDon`, `ReportDoanhThu`) |
 
-Giảng viên phụ trách: **ThS. Dương Thành Phết**
-
 ## Ảnh giao diện
 
 | Đăng nhập (nền mờ phía sau) | Giao diện chính & Dashboard |
