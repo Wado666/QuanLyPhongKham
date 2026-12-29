@@ -23,9 +23,9 @@ Giảng viên phụ trách: **ThS. Dương Thành Phết**
 |:-------------------------:|:-----------------:|
 | ![Cấp thuốc](Docs/anh/cap-thuoc.jpg) | ![Bán lẻ](Docs/anh/ban-le.jpg) |
 
-| Báo cáo doanh thu & Biểu đồ |
-|:---------------------------:|
-| ![Báo cáo doanh thu](Docs/anh/bao-cao-doanh-thu.jpg) |
+| Báo cáo doanh thu & Biểu đồ | Xem trước / In báo cáo |
+|:---------------------------:|:----------------------:|
+| ![Báo cáo doanh thu](Docs/anh/bao-cao-doanh-thu.jpg) | ![In báo cáo doanh thu](Docs/anh/in-bao-cao-doanh-thu.jpg) |
 
 ## App làm được gì
 
